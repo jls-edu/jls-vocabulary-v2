@@ -1,0 +1,22 @@
+DATA 46719 leaves 672 verbs 181
+speed 0 406
+speed 1 1134
+speed 2 2870
+speed 3 1952
+pop 0 406
+pop 1 1134
+pop 2 2870
+pop 3 1952
+puzzle 0 198
+puzzle 1 509
+puzzle 2 1623
+puzzle 3 1131
+XP and rank boundaries OK
+question generation OK
+Initial render OK true
+PASS (VM logic tests, not real browser)
+Study answer, advance, persisted state OK
+speed correct answer + score + result OK
+pop correct answer + score + result OK
+puzzle correct answer + score + result OK
+verb correct answer + score + result OK
