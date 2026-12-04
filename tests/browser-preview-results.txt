@@ -1,0 +1,12 @@
+Chromium inline preview (not deployed URL; localStorage mocked; asset paths inlined):
+home 320 568 no horizontal overflow, images loaded
+home 390 844 no horizontal overflow, images loaded
+home 768 1024 no horizontal overflow, images loaded
+home 820 1180 no horizontal overflow, images loaded
+home 1024 768 no horizontal overflow, images loaded
+home 1180 820 no horizontal overflow, images loaded
+home 1440 900 no horizontal overflow, images loaded
+home 844 390 no horizontal overflow, images loaded
+WORD POP live cards 8
+WORD POP rotation viewport retained board
+page errors []

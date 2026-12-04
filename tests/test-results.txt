@@ -20,3 +20,4 @@ speed correct answer + score + result OK
 pop correct answer + score + result OK
 puzzle correct answer + score + result OK
 verb correct answer + score + result OK
+TTS mock: iPad language default, alternate voice on next tap, cancellation, empty voice list OK
