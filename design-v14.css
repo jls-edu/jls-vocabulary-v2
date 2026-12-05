@@ -1,0 +1,32 @@
+/* v1.4 presentation only: no timer changes or new game mechanics. */
+body[data-page="game"] .feedback.good, body[data-page="quiz"] .feedback.good{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(180deg,#f5ffdf,#d9f7cb);border:1px solid #92d2a0;border-bottom:3px solid #71b980;
+  border-radius:13px;padding:5px 10px;line-height:1.4;font-weight:900;
+}
+body[data-page="game"] .feedback.bad, body[data-page="quiz"] .feedback.bad{
+  display:flex;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere;
+  background:linear-gradient(180deg,#fff5ef,#ffe1df);border:1px solid #e5a2a4;border-bottom:3px solid #d1848a;
+  border-radius:13px;padding:5px 10px;line-height:1.4;font-weight:800;
+}
+.feedback.good:before,.feedback.bad:before{content:"";display:inline-block;flex:none;width:26px;height:26px;background:center/contain no-repeat;pointer-events:none}
+.feedback.good:before{background-image:url("graphics/028_correct_check.webp")}
+.feedback.bad:before{background-image:url("graphics/029_incorrect_cross.webp")}
+@keyframes jls-feedback-pop{0%{transform:scale(.94);opacity:.65}75%{transform:scale(1.02);opacity:1}100%{transform:scale(1)}}
+@keyframes jls-feedback-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes jls-reward-in{from{opacity:.25;transform:translateY(8px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes jls-light-in{from{opacity:.12;transform:scale(.8)}to{opacity:.72;transform:scale(1)}}
+body:not(.reduce) .feedback.good{animation:jls-feedback-pop 145ms ease-out both}
+body:not(.reduce) .feedback.bad{animation:jls-feedback-shake 220ms ease-out both}
+body:not(.reduce) .choice.correct{animation:jls-feedback-pop 145ms ease-out both}
+body:not(.reduce) .choice.wrong{animation:jls-feedback-shake 220ms ease-out both}
+body:not(.reduce) .gameResult .result-title,body:not(.reduce) .gameResult .resultIcon,body:not(.reduce) .levelReward{animation:jls-reward-in 420ms cubic-bezier(.18,.8,.32,1) both}
+body:not(.reduce) .result-celebration:before{animation:jls-light-in 480ms ease-out both}
+#gameTime.time-low{color:#b32638!important;text-shadow:0 1px 0 #fff}
+.hud .comboLive{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.hud .comboLive:before{content:"";display:inline-block;width:clamp(14px,2vw,22px);height:clamp(14px,2vw,22px);background:url("graphics/030_combo_flame.webp") center/contain no-repeat}
+body[data-page="library"] .curriculum-grid .tile strong{white-space:normal;overflow-wrap:break-word;line-height:1.35}
+body[data-page="library"] .lesson-grid .lesson-card{justify-content:flex-start}
+@media(max-height:500px) and (orientation:landscape){.feedback.good:before,.feedback.bad:before{width:20px;height:20px}.feedback.good,.feedback.bad{padding-block:3px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!important;transition:none!important}

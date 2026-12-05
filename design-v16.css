@@ -1,0 +1,19 @@
+/* v1.6 release-candidate: preserve artwork and three-slice action controls. */
+button:focus-visible, input:focus-visible, select:focus-visible{
+ outline:3px solid #7048c5;outline-offset:3px
+}
+#modal .dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+#modal .dialog .btn{flex-shrink:0}
+body[data-page="library"] .lesson-grid .lesson-card{min-width:0}
+body[data-page="library"] .lesson-grid .lesson-card span{white-space:normal;overflow-wrap:anywhere;max-height:none}
+body[data-page="library"] .curriculum-grid .tile{min-width:0}
+body[data-page="library"] .curriculum-grid .tile strong{overflow-wrap:anywhere;max-height:none}
+.question .prompt,.choice,.matchtile,.breadcrumb{overflow-wrap:anywhere}
+#searchResults .btn{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:359px){
+ .lesson-grid .lesson-card{min-height:112px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #modal{padding:8px}
+ #modal .dialog{max-height:calc(100dvh - 16px)}
+}

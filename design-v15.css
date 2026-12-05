@@ -1,0 +1,104 @@
+/* v1.5 — stretch-safe glossy action buttons and five integrated title artworks.
+   Raster caps retain their original aspect ratio at the 56px reference height;
+   only the narrow central region is stretched horizontally. */
+:root{
+ --jls-action-h:56px;
+ --jls-action-cap:41px;
+}
+.btn:is(.primary,.goldbtn,.danger):not(.choice){
+ --jls-skin:url("graphics/001_button_primary.webp");
+ --jls-text:#163e09;
+ --jls-text-hi:#eaffbf;
+ --jls-glow:#b3ff74;
+ --jls-core:#54c81a;
+ --jls-rim:#27870c;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ isolation:isolate;
+ min-height:var(--jls-action-h);
+ max-width:100%;
+ min-width:0;
+ border:0 solid transparent;
+ border-radius:999px;
+ background:none;
+ box-shadow:none;
+ color:var(--jls-text);
+ text-shadow:0 1px 0 var(--jls-text-hi);
+ font-weight:900;
+ line-height:1.2;
+ padding:12px 17px 16px;
+ overflow-wrap:anywhere;
+ transition:transform .12s ease,filter .12s ease,opacity .12s ease;
+}
+.btn.goldbtn:not(.choice){
+ --jls-skin:url("graphics/003_button_gold.webp");
+ --jls-text:#663400;--jls-text-hi:#fff2bb;
+ --jls-glow:#fff0a2;--jls-core:#f6b830;--jls-rim:#b46c0b;
+}
+.btn.danger:not(.choice){
+ --jls-skin:url("graphics/102_button_red.webp");
+ --jls-text:#fff7f2;--jls-text-hi:#76182c;
+ --jls-glow:#ff9b9d;--jls-core:#ee354c;--jls-rim:#9f1628;
+ text-shadow:0 1px 1px #76182c;
+}
+.btn:is(.primary,.goldbtn,.danger):not(.choice)::before{
+ content:"";
+ display:block;
+ position:absolute;
+ inset:0;
+ width:auto;height:auto;
+ border:0 solid transparent;
+ border-radius:0;
+ background:none;
+ border-image-source:var(--jls-skin);
+ border-image-slice:0 280 0 280 fill;
+ border-image-width:0 var(--jls-action-cap) 0 var(--jls-action-cap);
+ border-image-repeat:stretch;
+ z-index:-1;
+ pointer-events:none;
+}
+.btn:is(.primary,.goldbtn,.danger):not(.choice)::after{content:none}
+.btn:is(.primary,.goldbtn,.danger):not(.choice):not(:disabled):hover{filter:brightness(1.035)}
+.btn:is(.primary,.goldbtn,.danger):not(.choice):not(:disabled):active{transform:translateY(2px);filter:brightness(.96)}
+.btn:is(.primary,.goldbtn,.danger):not(.choice):disabled{opacity:.52;filter:saturate(.55);cursor:not-allowed}
+.btn:is(.primary,.goldbtn,.danger):not(.choice):focus-visible{outline:3px solid #7853ca;outline-offset:3px}
+.btn:is(.primary,.goldbtn,.danger).block:not(.choice){display:flex;width:100%}
+.btn:is(.primary,.goldbtn,.danger):not(.choice)>*{position:relative;z-index:0}
+body[data-page="gameResult"] .gameResult>.btn:is(.primary,.goldbtn,.danger),
+body[data-page="game"][data-game="puzzle"] .quiz>section.panel>.grid .btn.primary,
+body[data-page="game"][data-game="puzzle"] .question .btn.primary{
+ min-height:var(--jls-action-h);padding:12px 14px 16px
+}
+/* At very narrow widths, native capsule fallback avoids overlapping image caps. */
+@media(max-width:359px){
+ .grid .btn:is(.primary,.goldbtn,.danger):not(.choice){font-size:clamp(11px,3.5vw,14px);padding-inline:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :root{--jls-action-h:48px;--jls-action-cap:35px}
+ .btn:is(.primary,.goldbtn,.danger):not(.choice){padding:8px 14px 12px}
+ body[data-page="game"][data-game="puzzle"] .quiz>section.panel>.grid .btn.primary{padding:8px 10px 12px}
+}
+@supports not (border-image-slice:0 280 fill){
+ .btn:is(.primary,.goldbtn,.danger):not(.choice){background:linear-gradient(var(--jls-glow),var(--jls-core));box-shadow:inset 0 -5px 0 var(--jls-rim),inset 0 2px 0 #ffffffb0}
+}
+.game-heading h2{min-width:0;flex:1}
+.game-heading .game-title-image{display:block;width:min(100%,280px);max-height:110px;height:auto;object-fit:contain;object-position:left center}
+body[data-page="ranking"] .scene-heading .scene-title{width:min(360px,84vw);height:auto;max-height:150px;object-fit:contain}
+@media(max-width:599px){
+ .game-heading .game-title-image{width:min(100%,260px);max-height:108px}
+ body[data-page="ranking"] .scene-heading .scene-title{max-height:130px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .game-heading .game-title-image,body[data-page="game"][data-game="puzzle"] .game-heading .game-title-image{width:156px;max-height:62px}
+}
+.reduce .btn:is(.primary,.goldbtn,.danger){transition:none}
+@media(prefers-reduced-motion:reduce){.btn:is(.primary,.goldbtn,.danger){transition:none}}
+
+/* Keep the fixed English submit label legible in a two-column control row. */
+.btn[data-act="checkPuzzle"]{
+ white-space:nowrap;overflow-wrap:normal;font-size:clamp(11px,3.1vw,15px);
+ padding-inline:7px!important;letter-spacing:-.015em
+}

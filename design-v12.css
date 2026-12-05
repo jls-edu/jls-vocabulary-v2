@@ -1,0 +1,90 @@
+
+/* v1.2: display type, accessible learning type, and a more coherent game visual layer. */
+:root{
+ --display-font:"Nunito","Jua","Arial Rounded MT Bold","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --learning-font:"Nunito","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ --ink-game:#38254f;
+}
+body{font-family:var(--learning-font);font-weight:500;line-height:1.55;letter-spacing:0;color-scheme:light}
+h1,h2,h3,.btn,.tile strong,.navbtn,.gameTitle strong,.pill,.num,.hud strong,.bigscore,.countdown,.eyebrow,.topbrand,.rail-note{
+ font-family:var(--display-font);letter-spacing:.005em;
+}
+h1,h2,h3{font-weight:800;line-height:1.25}
+.btn,.navbtn,.tile strong{font-weight:800}
+.sub,.tile span,small,label,input,select{font-family:var(--learning-font);letter-spacing:0;line-height:1.6}
+.prompt,.choice,.matchtile,.letter,.slot{font-family:var(--learning-font);letter-spacing:0;font-weight:700}
+.prompt{font-size:clamp(23px,4vw,38px);line-height:1.35;overflow-wrap:anywhere}
+.choice,.matchtile{line-height:1.4;overflow-wrap:anywhere}
+.hud strong,.bigscore,.num{font-variant-numeric:tabular-nums;font-weight:900}
+.navbtn span{font-size:11px;font-weight:900}
+#rail .navbtn span{font-size:13px}
+#top .topbrand{border:1px solid #ecc779;border-bottom:4px solid #091831;box-shadow:0 4px 0 #0b193d44,0 7px 18px #17264040}
+#bottomNav{background:linear-gradient(180deg,#fffdf3,#f0e9ff 55%,#dcd5f5);border-top:2px solid #b3a2df}
+.navbtn.active{box-shadow:inset 0 2px 0 #fff8dc,0 3px 0 #b8892f;outline:1px solid #bd922e66}
+#app .panel{isolation:isolate}
+#app .panel:not(.flat){box-shadow:0 5px 0 #48346c20,0 10px 22px #241f4530}
+#app .panel:before{opacity:.42;z-index:0}
+#app .panel>*{z-index:1}
+.pilotHero .heroCopy{gap:4px}
+.pilotHero .hero-title{max-height:155px}
+.pilotHero h1{font-size:clamp(15px,2vw,21px);padding:3px 14px}
+.pilotHero .sub{font-weight:600}
+.homeLeft .profile{border:3px solid #fff7d1;border-bottom:5px solid #c38d36;background:linear-gradient(145deg,#fffef1,#ffe3a0);padding:14px}
+.continue{border:3px solid #f4eaff;border-bottom:5px solid #9e80d9;background:linear-gradient(145deg,#fffdf6f5,#f4e9fff5)}
+.continue .pill{color:#54338c;background:#e8ddff;border:1px solid #cdb7f4}
+.continue .btn.primary{font-size:clamp(15px,2vw,19px)}
+.homeLayout{gap:16px}
+.homeLeft,.homeRight{gap:12px}
+.gamecard{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:2px solid var(--card-rim);border-bottom:6px solid var(--card-rim);
+ background:radial-gradient(ellipse at 50% 24%,#ffffffde,transparent 63%),linear-gradient(160deg,var(--card-top),var(--card-bottom));
+ box-shadow:inset 0 3px 0 #ffffffd9,inset 0 0 0 3px #ffffff55,0 5px 0 #131b4a45,0 11px 20px #111b4c33;
+}
+.gamecard:before{content:"";position:absolute;inset:7px;border:1px solid #ffffffb0;border-radius:17px;z-index:-1;pointer-events:none}
+.gamecard:after{display:block;content:"";position:absolute;inset:0;width:auto;height:auto;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#fff8,transparent 60%);opacity:.7;border:0;pointer-events:none}
+.gamecard strong{font-size:clamp(16px,2.1vw,23px);font-weight:900;letter-spacing:.005em}
+.gamecard small{font-weight:600}
+.gamecard .gameArt{filter:drop-shadow(0 5px 3px #39223c45)}
+.gameTimeTag{border:1px solid #ffffffd0;box-shadow:0 2px 0 #4f396024;font-weight:800}
+body[data-page="arcade"] .gamecard{min-height:218px}
+.section-banner{border:2px solid #edcc7c;border-bottom:4px solid #ac793a}
+.scene-heading p{font-family:var(--learning-font);font-weight:600}
+body[data-page="ranking"] .rankingStage{border:3px solid #f9dc92;border-bottom:7px solid #bd822c}
+body[data-page="ranking"] .rankingStage h2{color:#5c337c}
+body[data-page="game"][data-game="puzzle"] .quiz>section.panel{background:linear-gradient(160deg,#fffdf7,#f4e8ff);border:3px solid #fff;border-bottom:6px solid #8863c6;box-shadow:0 8px 0 #53348b33,0 12px 24px #452d8444}
+body[data-page="game"][data-game="puzzle"] .hud>div{border-color:#e7d3ff;border-bottom-color:#9e78d5;background:linear-gradient(#fffef9,#efddff)}
+body[data-page="game"][data-game="puzzle"] .slot.filled{color:#301351}
+body[data-page="game"][data-game="puzzle"] .prompt{color:#352057}
+body[data-page="game"][data-game="puzzle"] .question .sub{font-weight:500}
+body[data-page="gameResult"] .gameResult{background:linear-gradient(155deg,#fffef6,#fff0cc);border:3px solid #ffe6a4;border-bottom:7px solid #bd8430}
+body[data-page="gameResult"] .miniStats div{background:linear-gradient(#fffdf6,#f6e8ff);border:2px solid #e6d2fc;border-bottom:4px solid #c4a4ee}
+.result-celebration{position:relative;isolation:isolate}
+.result-celebration:before{content:"";position:absolute;inset:15% 0 0;background:url("graphics/100_light_burst.webp") center/contain no-repeat;z-index:-1;opacity:.65;pointer-events:none}
+.result-celebration .resultIcon{height:116px;width:116px}
+.result-celebration .resultIcon .art{max-width:116px;max-height:116px}
+.gameResult .bigscore{font-size:clamp(42px,8vw,68px);font-weight:900}
+body[data-page="gameResult"] .gameResult>.btn{min-height:50px}
+body[data-page="library"] .titlebar,body[data-page="mode"] .titlebar,body[data-page="study"] .titlebar{padding:14px 17px;background:#fffdf6;border:2px solid #e4d5f7;border-bottom:4px solid #b99cdd;border-radius:21px;box-shadow:0 4px 10px #63459c1b}
+.lesson-card{background:linear-gradient(160deg,#fffef7,#fff1d9);border:2px solid #fff5dd;border-bottom:5px solid #c79954;color:#68411b;text-align:left;min-height:94px;gap:5px;padding:13px}
+.lesson-card strong{font-size:clamp(15px,2.4vw,20px);color:#795027;font-weight:900}
+.lesson-card span{font-family:var(--learning-font);font-weight:700;color:#55386b;font-size:14px;overflow-wrap:anywhere;line-height:1.35}
+.lesson-card span:empty{display:none}
+.lesson-card.has-lesson-title{background:linear-gradient(150deg,#fffef4,#f1e4ff);border-color:#e8d4ff;border-bottom-color:#a784d8}
+.selected-lesson-title{display:block;margin-top:4px;font-size:15px;color:#593789}
+body[data-page="library"] .tiles:has(.lesson-card){grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+@media(max-width:599px){
+ .pilotHero .hero-title{max-height:130px}
+ .homeLeft .profile{padding:10px 12px}
+ .homeLeft .continue{padding:12px}
+ .gamecard{min-height:162px;gap:5px}
+ body[data-page="arcade"] .gamecard{min-height:184px}
+ .gamecard .gameArt{width:94px;height:78px}
+ body[data-page="arcade"] .gamecard .gameArt{width:104px;height:88px}
+ body[data-page="library"] .tiles:has(.lesson-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .lesson-card{padding:12px;min-height:92px}
+ .navbtn span{font-size:10px}
+}
+@media(max-width:359px){.gamecard strong{font-size:14px}.lesson-card span{font-size:12px}.navbtn span{font-size:9px}}
+@media(max-height:500px) and (orientation:landscape){.pilotHero .hero-title{max-height:90px}.gamecard{min-height:135px}.gamecard .gameArt{height:65px}body[data-page="arcade"] .gamecard{min-height:155px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
