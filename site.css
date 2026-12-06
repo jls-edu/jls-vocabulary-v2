@@ -974,3 +974,24 @@ body[data-page="library"] .curriculum-grid .tile strong{overflow-wrap:anywhere;m
  #modal{padding:8px}
  #modal .dialog{max-height:calc(100dvh - 16px)}
 }
+
+/* v1.8: existing glossy tile art, 9-slice preserves corner shape. Live text, no new image assets. */
+body[data-page="setup"] .difficulty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,15px);margin:2px 0;}
+body[data-page="setup"] .btn.difficulty-card{--diff-ink:#164314;--diff-skin:var(--jls-asset-058-tile-green);--diff-bg:#b0ed6e;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 9px 12px;min-height:148px;width:100%;min-width:0;max-width:100%;border:0;border-radius:19px;background:none;color:var(--diff-ink);box-shadow:none;text-shadow:none;line-height:1.25;overflow:visible;white-space:normal;overflow-wrap:anywhere;}
+body[data-page="setup"] .btn.diff-1{--diff-ink:#073a63;--diff-skin:var(--jls-asset-057-tile-blue);--diff-bg:#9ce8fb;}
+body[data-page="setup"] .btn.diff-2{--diff-ink:#3f146d;--diff-skin:var(--jls-asset-060-tile-purple);--diff-bg:#dcc2f8;}
+body[data-page="setup"] .btn.diff-3{--diff-ink:#573009;--diff-skin:var(--jls-asset-059-tile-yellow);--diff-bg:#ffdb70;}
+body[data-page="setup"] .btn.difficulty-card::before{content:"";position:absolute;inset:0;width:auto;height:auto;z-index:-1;pointer-events:none;border:0 solid transparent;border-radius:0;background:none;border-image-source:var(--diff-skin);border-image-slice:85 fill;border-image-width:34px;border-image-repeat:stretch;}
+body[data-page="setup"] .btn.difficulty-card[aria-pressed="true"]{outline:3px solid #203457;outline-offset:2px;}
+body[data-page="setup"] .btn.difficulty-card:focus-visible{outline:3px dashed #203457;outline-offset:3px;}
+body[data-page="setup"] .difficulty-stars{display:block;color:#ffef99;text-shadow:0 1px 1px #67430c,0 -1px 0 #67430c,1px 0 0 #67430c,-1px 0 0 #67430c;letter-spacing:2px;font-size:18px;line-height:1;}
+body[data-page="setup"] .difficulty-empty{color:#fff9e7;}
+body[data-page="setup"] .difficulty-name{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:clamp(14px,2.3vw,23px);letter-spacing:-.025em;line-height:1.15;}
+body[data-page="setup"] .difficulty-level{display:block;max-width:100%;font-weight:900;font-size:clamp(12px,1.8vw,16px);background:#ffffffe0;border-radius:7px;padding:4px 8px;color:var(--diff-ink);}
+body[data-page="setup"] .difficulty-condition{display:block;font-size:clamp(11px,1.55vw,14px);font-weight:800;max-width:100%;}
+body[data-page="setup"] .difficulty-status{font-size:11px;min-height:15px;font-weight:900;}
+body[data-page="setup"] .difficulty-note,body[data-page="setup"] .difficulty-source{color:#51405e;font-size:12px;line-height:1.6;text-align:center;margin:0;overflow-wrap:anywhere;}
+body[data-page="setup"] .difficulty-source{background:#fffaf0;border:1px solid #e1cfad;border-radius:12px;padding:8px 10px;}
+.difficulty-advice{background:#f2edff;border:1px solid #c1ace8;border-bottom:3px solid #ab91d5;border-radius:15px;padding:14px;display:grid;gap:8px;color:#423367;text-align:center;overflow-wrap:anywhere;}
+.difficulty-advice strong{font-size:clamp(15px,2.3vw,19px);font-weight:900;}.difficulty-advice p{margin:0;color:inherit;font-size:13px;}.difficulty-advice.advice-up{background:#e7f8e9;border-color:#9bcba4;color:#215c34;}.difficulty-advice.advice-down{background:#fff1dc;border-color:#dcb47b;color:#754318;}
+@media(max-width:360px){body[data-page="setup"] .btn.difficulty-card{padding:12px 5px;min-height:148px;}body[data-page="setup"] .difficulty-name{font-size:13px;}body[data-page="setup"] .difficulty-level{padding:3px 4px;font-size:11px;}}
