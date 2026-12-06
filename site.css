@@ -995,3 +995,7 @@ body[data-page="setup"] .difficulty-source{background:#fffaf0;border:1px solid #
 .difficulty-advice{background:#f2edff;border:1px solid #c1ace8;border-bottom:3px solid #ab91d5;border-radius:15px;padding:14px;display:grid;gap:8px;color:#423367;text-align:center;overflow-wrap:anywhere;}
 .difficulty-advice strong{font-size:clamp(15px,2.3vw,19px);font-weight:900;}.difficulty-advice p{margin:0;color:inherit;font-size:13px;}.difficulty-advice.advice-up{background:#e7f8e9;border-color:#9bcba4;color:#215c34;}.difficulty-advice.advice-down{background:#fff1dc;border-color:#dcb47b;color:#754318;}
 @media(max-width:360px){body[data-page="setup"] .btn.difficulty-card{padding:12px 5px;min-height:148px;}body[data-page="setup"] .difficulty-name{font-size:13px;}body[data-page="setup"] .difficulty-level{padding:3px 4px;font-size:11px;}}
+
+/* Final branding: keep the graphic as the accessible main heading, without a label pill. */
+.pilotHero h1.brand-hero-title{margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;max-width:100%;line-height:1;display:block}
+#top .topbrand{justify-content:center;min-height:52px}
